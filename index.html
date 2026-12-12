@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Serow Spirit — 4K Real-Time WebGL2 Scene</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <canvas id="scene-canvas"></canvas>
+
+    <!-- Optional 9:16 Portrait Framing Guide in Landscape Windows -->
+    <div id="portrait-guide" class="portrait-guide hidden" aria-hidden="true">
+      <div class="portrait-box">
+        <span>9:16 SHORT FRAME</span>
+      </div>
+    </div>
+
+    <!-- Minimal Floating HUD -->
+    <header class="hud-top">
+      <div class="title-pill">
+        <span class="dot"></span>
+        <div class="title-text">
+          <h1>Serow Spirit</h1>
+          <p>Alleyway Study &middot; 4K Procedural WebGL2</p>
+        </div>
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="Render Mode">
+        <button id="btn-mode-clay" class="seg-btn" type="button" title="Blender Clay Viewport">
+          Viewport Clay
+        </button>
+        <button id="btn-mode-render" class="seg-btn active" type="button" title="Final Lit Render">
+          Final Render
+        </button>
+      </div>
+    </header>
+
+    <footer class="hud-bottom">
+      <div class="preset-bar" role="group" aria-label="Camera Presets">
+        <button class="preset-btn active" data-preset="hero" type="button">9:16 Hero Match</button>
+        <button class="preset-btn" data-preset="macro" type="button">Macro Fur &amp; Eyes</button>
+        <button class="preset-btn" data-preset="alley" type="button">Girl &amp; Canopy</button>
+        <button class="preset-btn" data-preset="wide" type="button">Wide Alley</button>
+      </div>
+
+      <div class="action-bar">
+        <button id="btn-guide" class="action-btn" type="button" title="Toggle 9:16 Portrait Frame">
+          9:16 Frame
+        </button>
+        <button id="btn-capture-4k" class="action-btn primary" type="button" title="Export 2160x3840 Zero-Pixel-Drop PNG">
+          Export 4K PNG
+        </button>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast hidden">Rendering 4K frame...</div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
